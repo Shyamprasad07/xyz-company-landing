@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYZ Company - Application Development Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about h2 {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .about p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-box {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        
+        .feature-box h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pricing-card {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .pricing-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+        }
+        
+        .pricing-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin: 1rem 0;
+            font-weight: bold;
+        }
+        
+        .pricing-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        
+        .pricing-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .pricing-card li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-form {
+            max-width: 500px;
+            margin: 2rem auto;
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">XYZ Company</div>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Transform Your Business with Expert Application Development</h1>
+        <p>Cutting-edge solutions for modern enterprises</p>
+        <button class="cta-button">Get Started Today</button>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>🚀 Web Development</h3>
+                    <p>Build scalable, responsive web applications tailored to your business needs. Modern frameworks and best practices.</p>
+                </div>
+                <div class="service-card">
+                    <h3>📱 Mobile Development</h3>
+                    <p>Native and cross-platform mobile solutions for iOS and Android. Seamless user experiences across devices.</p>
+                </div>
+                <div class="service-card">
+                    <h3>☁️ Cloud Solutions</h3>
+                    <p>Enterprise-grade cloud infrastructure and deployment. Secure, scalable, and cost-effective solutions.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🔒 Security & Compliance</h3>
+                    <p>Implement robust security measures and ensure compliance with industry standards and regulations.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🔧 Custom Integration</h3>
+                    <p>Seamless integration with your existing systems and third-party applications for enhanced productivity.</p>
+                </div>
+                <div class="service-card">
+                    <h3>📊 Data Analytics</h3>
+                    <p>Transform raw data into actionable insights. Advanced analytics and reporting solutions for informed decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div>
+                    <h2>About XYZ Company</h2>
+                    <p>With over a decade of experience in application development, XYZ Company has been at the forefront of technological innovation. We specialize in delivering high-quality, scalable solutions that drive business growth.</p>
+                    <p>Our team of expert developers, designers, and consultants work collaboratively to understand your unique business challenges and deliver solutions that exceed expectations.</p>
+                    <p>We're committed to excellence, innovation, and customer satisfaction. Let's build the future together.</p>
+                </div>
+                <div class="about-image">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 300px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        💼
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h4>✓ Expert Team</h4>
+                    <p>Highly skilled professionals with industry expertise</p>
+                </div>
+                <div class="feature-box">
+                    <h4>✓ Agile Methodology</h4>
+                    <p>Flexible, iterative development process</p>
+                </div>
+                <div class="feature-box">
+                    <h4>✓ 24/7 Support</h4>
+                    <p>Dedicated support team always available</p>
+                </div>
+                <div class="feature-box">
+                    <h4>✓ Quality Assurance</h4>
+                    <p>Rigorous testing and quality standards</p>
+                </div>
+                <div class="feature-box">
+                    <h4>✓ Scalability</h4>
+                    <p>Solutions that grow with your business</p>
+                </div>
+                <div class="feature-box">
+                    <h4>✓ Innovation</h4>
+                    <p>Latest technologies and best practices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <p>Perfect for small projects</p>
+                    <div class="price">$5K</div>
+                    <p>Starting from</p>
+                    <ul>
+                        <li>✓ Project Planning</li>
+                        <li>✓ Design & Development</li>
+                        <li>✓ Testing</li>
+                        <li>✓ Deployment</li>
+                        <li>✓ 3 Months Support</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">Choose Plan</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Professional</h3>
+                    <p>For growing businesses</p>
+                    <div class="price">$15K</div>
+                    <p>Starting from</p>
+                    <ul>
+                        <li>✓ Everything in Starter</li>
+                        <li>✓ Advanced Features</li>
+                        <li>✓ API Integration</li>
+                        <li>✓ Performance Optimization</li>
+                        <li>✓ 6 Months Support</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">Choose Plan</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p>For large-scale solutions</p>
+                    <div class="price">Custom</div>
+                    <p>Contact for pricing</p>
+                    <ul>
+                        <li>✓ Everything in Professional</li>
+                        <li>✓ Custom Architecture</li>
+                        <li>✓ Dedicated Team</li>
+                        <li>✓ Continuous Support</li>
+                        <li>✓ 24/7 Maintenance</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"XYZ Company transformed our digital presence. Their expertise and dedication were exceptional!"</p>
+                    <div class="testimonial-author">- John Smith, CEO at TechCorp</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Outstanding work! They delivered our project on time and within budget. Highly recommended!"</p>
+                    <div class="testimonial-author">- Sarah Johnson, Manager at InnovateLabs</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Professional, reliable, and innovative. XYZ Company is our trusted technology partner."</p>
+                    <div class="testimonial-author">- Michael Chen, Founder at DataSystems</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p>Ready to start your next project? Contact us today!</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Company Name" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 XYZ Company. All rights reserved.</p>
+        <p>Building Tomorrow's Solutions Today</p>
+    </footer>
+</body>
+</html>
